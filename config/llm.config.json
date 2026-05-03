@@ -1,0 +1,109 @@
+{
+  "comment": "LLM Provider Configuration",
+  "version": "1.0.0",
+  "lastUpdated": "2026-05-03",
+
+  "providers": {
+    "openai": {
+      "enabled": true,
+      "api_key_env": "OPENAI_API_KEY",
+      "base_url": "https://api.openai.com/v1",
+      "models": {
+        "gpt4": {
+          "name": "gpt-4",
+          "max_tokens": 4096,
+          "temperature": 0.7,
+          "top_p": 1.0
+        },
+        "gpt35": {
+          "name": "gpt-3.5-turbo",
+          "max_tokens": 2048,
+          "temperature": 0.7,
+          "top_p": 1.0
+        }
+      },
+      "default_model": "gpt4",
+      "rate_limit": "100/min",
+      "timeout_seconds": 30
+    },
+    "azure_openai": {
+      "enabled": false,
+      "api_key_env": "AZURE_OPENAI_API_KEY",
+      "endpoint_env": "AZURE_OPENAI_ENDPOINT",
+      "deployment_env": "AZURE_OPENAI_DEPLOYMENT",
+      "api_version": "2023-05-15",
+      "models": {
+        "gpt4": {
+          "name": "gpt-4",
+          "max_tokens": 4096,
+          "temperature": 0.7
+        }
+      },
+      "default_model": "gpt4",
+      "timeout_seconds": 30
+    },
+    "groq": {
+      "enabled": false,
+      "api_key_env": "GROQ_API_KEY",
+      "base_url": "https://api.groq.com/openai/v1",
+      "models": {
+        "mixtral": {
+          "name": "mixtral-8x7b-32768",
+          "max_tokens": 32768,
+          "temperature": 0.7
+        }
+      },
+      "default_model": "mixtral",
+      "timeout_seconds": 60
+    }
+  },
+
+  "generation": {
+    "testcase": {
+      "model": "gpt4",
+      "temperature": 0.7,
+      "max_tokens": 2048,
+      "timeout": 30
+    },
+    "testscript": {
+      "model": "gpt4",
+      "temperature": 0.5,
+      "max_tokens": 4096,
+      "timeout": 45
+    },
+    "feature_file": {
+      "model": "gpt35",
+      "temperature": 0.3,
+      "max_tokens": 2048,
+      "timeout": 30
+    },
+    "automation_workflow": {
+      "model": "gpt4",
+      "temperature": 0.6,
+      "max_tokens": 4096,
+      "timeout": 45
+    }
+  },
+
+  "prompts": {
+    "testcase_generation": {
+      "system": "You are an expert QA engineer specialized in creating comprehensive test cases.",
+      "user_template": "Create test cases for: {story_title}\n\nDescription: {description}\n\nAcceptance Criteria: {criteria}"
+    },
+    "testscript_generation": {
+      "system": "You are an expert test automation engineer.",
+      "user_template": "Generate a test script in {language} for: {testcase_title}"
+    },
+    "feature_generation": {
+      "system": "You are a BDD expert. Write Gherkin syntax feature files.",
+      "user_template": "Create feature file for: {testcase_title}"
+    }
+  },
+
+  "fallback": {
+    "enabled": true,
+    "provider_order": ["openai", "azure_openai", "groq"],
+    "max_retries": 3,
+    "retry_delay_ms": 1000
+  }
+}

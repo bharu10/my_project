@@ -1,0 +1,112 @@
+{
+  "comment": "Database Configuration",
+  "version": "1.0.0",
+  "lastUpdated": "2026-05-03",
+
+  "postgresql": {
+    "enabled": true,
+    "env_prefix": "DB_",
+    "connection": {
+      "host": "${DB_HOST:localhost}",
+      "port": "${DB_PORT:5432}",
+      "database": "${DB_NAME:testcase_generator}",
+      "user": "${DB_USER:postgres}",
+      "password": "${DB_PASSWORD:postgres}"
+    },
+    "pool": {
+      "min_connections": 2,
+      "max_connections": 20,
+      "idle_timeout_seconds": 30,
+      "connection_timeout_seconds": 5
+    },
+    "ssl": {
+      "enabled": false,
+      "rejectUnauthorized": true
+    },
+    "logging": {
+      "enabled": true,
+      "level": "debug"
+    }
+  },
+
+  "mongodb": {
+    "enabled": true,
+    "comment": "MongoDB for RAG Pipeline Knowledge Base",
+    "connection": {
+      "uri": "${MONGODB_URI:mongodb://localhost:27017}",
+      "database": "${MONGODB_DB_NAME:db_testcases}",
+      "collection": "${MONGODB_COLLECTION_NAME:testcases}"
+    },
+    "options": {
+      "maxPoolSize": 10,
+      "minPoolSize": 2,
+      "serverSelectionTimeoutMS": 5000,
+      "socketTimeoutMS": 45000,
+      "retryWrites": true,
+      "w": "majority"
+    },
+    "indexes": {
+      "enable_on_startup": true,
+      "indexes": [
+        {
+          "name": "embeddings_index",
+          "fields": { "embeddings": "text" },
+          "options": { "sparse": true }
+        },
+        {
+          "name": "domain_index",
+          "fields": { "domain": 1 }
+        },
+        {
+          "name": "framework_index",
+          "fields": { "framework": 1 }
+        },
+        {
+          "name": "test_level_index",
+          "fields": { "testLevel": 1 }
+        },
+        {
+          "name": "approval_status_index",
+          "fields": { "approvalStatus": 1 }
+        }
+      ]
+    }
+  },
+
+  "redis": {
+    "enabled": false,
+    "comment": "Optional caching layer",
+    "connection": {
+      "host": "${REDIS_HOST:localhost}",
+      "port": "${REDIS_PORT:6379}",
+      "password": "${REDIS_PASSWORD:}",
+      "db": 0
+    },
+    "cache_ttl": {
+      "rag_results_seconds": 86400,
+      "generation_results_seconds": 3600,
+      "session_seconds": 1800
+    }
+  },
+
+  "migrations": {
+    "enabled": true,
+    "directory": "./migrations",
+    "table": "migrations",
+    "auto_run_on_startup": true
+  },
+
+  "backup": {
+    "enabled": true,
+    "postgresql": {
+      "schedule": "0 2 * * *",
+      "retention_days": 30,
+      "location": "./backups/postgresql"
+    },
+    "mongodb": {
+      "schedule": "0 3 * * *",
+      "retention_days": 30,
+      "location": "./backups/mongodb"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "test-case-generation-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LLM-powered test case generation platform",
+  "scripts": {
+    "backend": "npm --prefix backend run dev",
+    "frontend": "npm --prefix frontend start",
+    "dev": "concurrently \"npm --prefix backend run dev\" \"npm --prefix frontend start\"",
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install"
+  }
+  ,
+  "devDependencies": {
+    "concurrently": "^7.6.0"
+  }
+}

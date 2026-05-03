@@ -1,0 +1,146 @@
+{
+  "comment": "Default Application Configuration",
+  "version": "1.1.0",
+  "lastUpdated": "2026-05-03",
+
+  "app": {
+    "name": "QA Automation Platform",
+    "version": "1.1.0",
+    "environment": "${NODE_ENV:development}",
+    "debug": "${DEBUG:false}",
+    "port": "${PORT:3000}",
+    "log_level": "${LOG_LEVEL:info}"
+  },
+
+  "authentication": {
+    "jwt": {
+      "secret": "${JWT_SECRET:your-secret-key-change-in-production}",
+      "refresh_secret": "${JWT_REFRESH_SECRET:your-refresh-secret-key}",
+      "access_token_expiry": "60m",
+      "refresh_token_expiry": "7d",
+      "algorithm": "HS256"
+    },
+    "password": {
+      "min_length": 8,
+      "require_uppercase": true,
+      "require_lowercase": true,
+      "require_numbers": true,
+      "require_symbols": true,
+      "bcrypt_rounds": 10
+    },
+    "session": {
+      "cookie_secure": false,
+      "cookie_http_only": true,
+      "cookie_same_site": "lax",
+      "max_age_ms": 86400000
+    }
+  },
+
+  "rate_limiting": {
+    "enabled": true,
+    "max_requests": 100,
+    "window_minutes": 15,
+    "message": "Too many requests, please try again later",
+    "skip_failed_requests": false,
+    "skip_successful_requests": false
+  },
+
+  "cors": {
+    "enabled": true,
+    "origins": [
+      "http://localhost:3000",
+      "http://localhost:3001",
+      "http://127.0.0.1:3000",
+      "http://127.0.0.1:3001"
+    ],
+    "credentials": true,
+    "methods": ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    "allowed_headers": ["Content-Type", "Authorization"]
+  },
+
+  "features": {
+    "testcase_generation": {
+      "enabled": true,
+      "rag_integration": true,
+      "deepeval_integration": true
+    },
+    "testscript_generation": {
+      "enabled": true,
+      "languages": ["python", "javascript", "playwright"]
+    },
+    "feature_generation": {
+      "enabled": true,
+      "frameworks": ["cucumber", "behave"]
+    },
+    "no_code_automation": {
+      "enabled": true
+    },
+    "rag_pipeline": {
+      "enabled": true,
+      "search_methods": ["vector", "bm25", "hybrid"]
+    },
+    "deepeval": {
+      "enabled": true,
+      "metrics": ["answer_relevancy", "bias", "contextual_relevancy", "faithfulness", "hallucination"]
+    }
+  },
+
+  "logging": {
+    "format": "json",
+    "level": "${LOG_LEVEL:info}",
+    "file": {
+      "enabled": true,
+      "combined": "./logs/combined.log",
+      "error": "./logs/error.log",
+      "max_size": "20m",
+      "max_files": 14
+    },
+    "console": {
+      "enabled": true,
+      "colorize": true
+    }
+  },
+
+  "performance": {
+    "max_request_size": "10mb",
+    "compression": {
+      "enabled": true,
+      "level": 6
+    },
+    "cache": {
+      "enabled": true,
+      "ttl_seconds": 3600
+    }
+  },
+
+  "export": {
+    "formats": ["excel", "json", "csv"],
+    "max_file_size_mb": 100,
+    "output_directory": "./exports",
+    "retention_days": 30
+  },
+
+  "api": {
+    "prefix": "/api",
+    "version": "v1",
+    "documentation": {
+      "enabled": true,
+      "path": "/api-docs",
+      "format": "swagger"
+    }
+  },
+
+  "monitoring": {
+    "enabled": true,
+    "metrics": {
+      "enabled": true,
+      "port": 9090,
+      "path": "/metrics"
+    },
+    "health_check": {
+      "enabled": true,
+      "path": "/health",
+      "interval_seconds": 30
+    }
+  }
+}

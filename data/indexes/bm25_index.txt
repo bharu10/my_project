@@ -1,0 +1,70 @@
+{
+  "mappings": {
+    "dynamic": false,
+    "fields": {
+      "approvalStatus": {
+        "analyzer": "lucene.keyword",
+        "type": "string"
+      },
+      "content": {
+        "analyzer": "lucene.standard",
+        "type": "string"
+      },
+      "createdAt": {
+        "type": "date"
+      },
+      "documentId": {
+        "analyzer": "lucene.keyword",
+        "type": "string"
+      },
+      "domain": {
+        "analyzer": "lucene.keyword",
+        "type": "string"
+      },
+      "framework": {
+        "analyzer": "lucene.keyword",
+        "type": "string"
+      },
+      "qualityScore": {
+        "type": "number"
+      },
+      "sourceType": {
+        "analyzer": "lucene.keyword",
+        "type": "string"
+      },
+      "tags": {
+        "analyzer": "lucene.keyword",
+        "type": "string"
+      },
+      "testCaseData": {
+        "fields": {
+          "expectedResult": {
+            "analyzer": "lucene.standard",
+            "type": "string"
+          },
+          "preconditions": {
+            "analyzer": "lucene.standard",
+            "type": "string"
+          },
+          "scenarioType": {
+            "analyzer": "lucene.keyword",
+            "type": "string"
+          }
+        },
+        "type": "document"
+      },
+      "testLevel": {
+        "analyzer": "lucene.keyword",
+        "type": "string"
+      },
+      "title": {
+        "analyzer": "lucene.standard",
+        "type": "string"
+      },
+      "type": {
+        "analyzer": "lucene.keyword",
+        "type": "string"
+      }
+    }
+  }
+}

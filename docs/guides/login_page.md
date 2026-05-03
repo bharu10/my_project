@@ -1,0 +1,25 @@
+- generic [ref=e3]:
+  - navigation [ref=e4]:
+    - generic [ref=e6]:
+      - link "⚙️ QA Automation" [ref=e7] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e8]:
+        - link "Login" [ref=e9] [cursor=pointer]:
+          - /url: /login
+        - link "Sign up" [ref=e10] [cursor=pointer]:
+          - /url: /signup
+  - main [ref=e11]:
+    - generic [ref=e13]:
+      - heading "Login to TestCase AI" [level=1] [ref=e14]
+      - generic [ref=e15]:
+        - generic [ref=e16]:
+          - generic [ref=e17]: Email
+          - textbox "your@email.com" [ref=e18]
+        - generic [ref=e19]:
+          - generic [ref=e20]: Password
+          - textbox "••••••••" [ref=e21]
+        - button "Login" [ref=e22] [cursor=pointer]
+      - paragraph [ref=e23]:
+        - text: Don't have an account?
+        - link "Sign up here" [ref=e24] [cursor=pointer]:
+          - /url: /signup

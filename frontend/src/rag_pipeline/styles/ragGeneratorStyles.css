@@ -1,0 +1,205 @@
+/* RAG Generator Page Slider Styling */
+
+/* UNIFIED SLIDER DESIGN - Both retrieval and generation sliders use identical structure
+   but are visually distinguished by:
+   1. Count display color (indigo for retrieval, purple for generation)
+   2. Section background (indigo-50 for retrieval section, purple-50 for generation section)
+   3. Container border hover effects (indigo hover for retrieval, purple hover for generation)
+   
+   This ensures users can instantly identify which slider controls what while maintaining
+   a consistent, professional UI appearance across both controls.
+*/
+
+/* Consistent slider styling for both Retrieve Count and Generate Count */
+.slider-input {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #e5e7eb 0%, #d1d5db 100%);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Webkit browsers (Chrome, Safari) */
+.slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+  transition: all 0.2s ease;
+  border: 2px solid white;
+}
+
+.slider-input::-webkit-slider-thumb:hover {
+  width: 24px;
+  height: 24px;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.6);
+  transform: scale(1.1);
+}
+
+.slider-input::-webkit-slider-thumb:active {
+  transform: scale(0.95);
+}
+
+/* Firefox */
+.slider-input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+  transition: all 0.2s ease;
+  border: 2px solid white;
+}
+
+.slider-input::-moz-range-thumb:hover {
+  width: 24px;
+  height: 24px;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.6);
+  transform: scale(1.1);
+}
+
+.slider-input::-moz-range-thumb:active {
+  transform: scale(0.95);
+}
+
+/* Track background (Firefox) */
+.slider-input::-moz-range-track {
+  background: transparent;
+  border: none;
+}
+
+.slider-input::-moz-range-progress {
+  background: linear-gradient(to right, #667eea 0%, #764ba2 100%);
+  height: 6px;
+  border-radius: 3px;
+}
+
+/* Disabled state */
+.slider-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.slider-input:disabled::-webkit-slider-thumb {
+  background: #9ca3af;
+  box-shadow: none;
+}
+
+/* Count display styling - Shared base styling */
+.slider-count-display {
+  display: inline-block;
+  padding: 4px 8px;
+  background: linear-gradient(135deg, #f0f4ff 0%, #f5f3ff 100%);
+  border: 2px solid #e0e7ff;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+  min-width: 50px;
+  transition: all 0.2s ease;
+}
+
+/* Retrieval count display with indigo styling */
+.slider-count-display-retrieval {
+  display: inline-block;
+  padding: 6px 12px;
+  background: linear-gradient(135deg, #e0e7ff 0%, #f0f4ff 100%);
+  border: 2px solid #a5b4fc;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+  min-width: 55px;
+  color: #4c51bf;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(79, 70, 229, 0.1);
+}
+
+/* Generation count display with purple styling */
+.slider-count-display-generation {
+  display: inline-block;
+  padding: 6px 12px;
+  background: linear-gradient(135deg, #f3e8ff 0%, #faf5ff 100%);
+  border: 2px solid #d8b4fe;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+  min-width: 55px;
+  color: #7c33ee;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(168, 85, 247, 0.1);
+}
+
+.slider-container:hover .slider-count-display-retrieval {
+  background: linear-gradient(135deg, #c7d2fe 0%, #e0e7ff 100%);
+  border-color: #818cf8;
+  box-shadow: 0 4px 8px rgba(79, 70, 229, 0.2);
+  transform: scale(1.05);
+}
+
+.slider-container:hover .slider-count-display-generation {
+  background: linear-gradient(135deg, #e9d5ff 0%, #f3e8ff 100%);
+  border-color: #c084fc;
+  box-shadow: 0 4px 8px rgba(168, 85, 247, 0.2);
+  transform: scale(1.05);
+}
+
+.slider-container:hover .slider-count-display {
+  background: linear-gradient(135deg, #e0e7ff 0%, #ddd6ff 100%);
+  border-color: #c7d2fe;
+}
+
+/* Slider container for alignment */
+.slider-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.slider-track {
+  flex: 1;
+}
+
+/* Range track styling for better visibility */
+.slider-input {
+  background: linear-gradient(to right, #e0e7ff 0%, #ddd6ff 100%);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .slider-input::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .slider-input::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+  }
+
+  .slider-count-display {
+    font-size: 13px;
+    padding: 3px 6px;
+    min-width: 45px;
+  }
+}
+
+/* Focus states for accessibility */
+.slider-input:focus {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+.slider-input:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}

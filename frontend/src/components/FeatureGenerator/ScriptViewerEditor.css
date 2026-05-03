@@ -1,0 +1,286 @@
+/* frontend/src/components/FeatureGenerator/ScriptViewerEditor.css */
+
+.script-viewer-editor {
+  background: white;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.viewer-header {
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.viewer-header h3 {
+  margin: 0;
+  color: #213547;
+  font-size: 1.1rem;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-action {
+  background: white;
+  border: 1px solid #dee2e6;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-action:hover {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+.scripts-container {
+  display: flex;
+  flex-direction: column;
+  height: 600px;
+}
+
+/* Script Tabs */
+.script-tabs {
+  display: flex;
+  border-bottom: 1px solid #e9ecef;
+  background: #f8f9fa;
+  overflow-x: auto;
+  padding: 0.5rem;
+  gap: 0.5rem;
+}
+
+.script-tab {
+  background: white;
+  border: 1px solid #dee2e6;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.script-tab:hover {
+  border-color: #667eea;
+  background: #f0f2ff;
+}
+
+.script-tab.active {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+.tab-label {
+  font-weight: 600;
+}
+
+.tab-language {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* Script Editor Wrapper */
+.script-editor-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.editor-info {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 4px;
+  flex-wrap: wrap;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.info-label {
+  color: #666;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.info-value {
+  color: #213547;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.script-content {
+  flex: 1;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+}
+
+.script-text {
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  border: none;
+  font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #213547;
+  background: white;
+  resize: none;
+}
+
+.script-text:focus {
+  outline: none;
+}
+
+/* Scrollbar */
+.script-text::-webkit-scrollbar {
+  width: 8px;
+}
+
+.script-text::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.script-text::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.script-text::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex: 1;
+}
+
+.btn-action {
+  background: white;
+  border: 1px solid #dee2e6;
+  color: #213547;
+}
+
+.btn-action:hover {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+.btn-action.copied {
+  background: #28a745;
+  color: white;
+  border-color: #28a745;
+}
+
+.btn-download {
+  background: #667eea;
+  color: white;
+}
+
+.btn-download:hover {
+  background: #5568d3;
+}
+
+/* Scripts Summary */
+.scripts-summary {
+  background: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+  padding: 1rem;
+}
+
+.scripts-summary h4 {
+  margin: 0 0 0.75rem 0;
+  color: #213547;
+}
+
+.summary-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+}
+
+.summary-label {
+  color: #666;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.summary-value {
+  color: #213547;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .scripts-container {
+    height: auto;
+  }
+
+  .script-content {
+    min-height: 300px;
+  }
+
+  .editor-info {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .editor-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .summary-items {
+    grid-template-columns: 1fr;
+  }
+}
